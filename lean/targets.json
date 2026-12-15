@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e5b8237922e42beb99fa684e7462e7918d759371a3e38733bf81bc120638bcfd",
-      "source": {
-        "revision": "15681efa1059a124663af63f5c63366921996cfd",
-        "path": "README.md",
-        "sha256": "0054ef08d8c47488cc14e949c6c7bc8c7e1ffb087a8f1ad6c3ac3e48004d7a9e",
-        "authors": [
-          "Arjun Pemmasani"
-        ],
-        "locator": "Section 8, Conjecture “Excess-1” (conj:excess), lines 269–272.",
-        "prior_credit": "Peter Kagey asked for the maximum blackout on general grids in Problem 001 of his Open Problem Collection, as cited in the note. Pemmasani proposed this formula and reported finite computations in Table 1, including maxima of 7 and 8 for the two exceptional dimensions."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathrm{blackout}(n,m)$ be the largest size of a valid blackout on an $n\\times m$ grid of points. Prove or disprove that for every pair of integers $n,m$ with $\\min(n,m)\\ge 4$, $\\mathrm{blackout}(n,m)=n+m$, except on the $4\\times4$ and $4\\times5$ grids up to interchange of the dimensions, where $\\mathrm{blackout}(n,m)=n+m-1$ (respectively $7$ and $8$).",
@@ -35,7 +23,43 @@
           "title": "Pemmasani 的矩形遮黑 Excess-1 猜想",
           "value": "解决该猜想将确定行数和列数均至少为四的每种点阵中，有效遮黑集最多能遮去多少点，并刻画最大遮黑数等于行数与列数之和的所有尺寸。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两维恰为四时纳入命题。真分支恰在 (4,4)、(4,5)、(5,4) 适用。紧邻的 (4,6)、(6,4)、(5,5) 使用维数和。任一维小于四时，外层蕴含的前件为假。可见角点集可以为空。",
+        "correspondence": {
+          "conclusion": "每个合格尺寸都应存在一个有效遮黑集达到指定大小，且所有有效遮黑集的大小都至多为该值。四乘四的指定值为七，四乘五及其转置为八。其余合格尺寸的指定值为行数与列数之和。",
+          "correspondence": "Target 以 Fin m × Fin n 表示点阵，以平行四边形等式和垂直的非零邻边刻画矩形，以有限集差的单射条件刻画有效性。IsMaximum 的存在式与全称上界合起来给出最大值等式，min 与 max 的条件给出可转置的两个例外。https://github.com/lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne/blob/15681efa1059a124663af63f5c63366921996cfd/lean/targets/proposition/Target.lean#L3-L36",
+          "definitions": "原文第 2 节以列、行为序给出点阵，采用四角都在点阵上的全部非退化矩形，并以遮去 S 后的可见角点集作为呈现。有效性要求在整个矩形族上单射，空集是允许的呈现。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L93",
+          "hypotheses": "行数 n 和列数 m 任意且各自至少为四。检验一个候选遮黑集时，先固定该集合，再对网格内任意两个矩形检验可见角点集相同是否推出角点集相同。",
+          "reviewer": "site-review-BJFcWKBsbir-nwzJPqNC9uGZxk7rVt9wvHe7vcPBYWs",
+          "scope": "审查覆盖修订 1 的冻结原题、定义、量词、来源和归功。论文第 8 节分别列出 Three-Row 与 Excess-1 两个猜想。本题对应 Excess-1，登记为 open-question。表 1 的格点数据提供有限案例依据，冻结实施件提供该猜想的 Lean 命题。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L190-L223 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L260-L283 https://github.com/lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne/blob/15681efa1059a124663af63f5c63366921996cfd/lean/targets/proposition/Target.lean#L26-L36",
+          "source_statement": "Arjun Pemmasani 在初步论文 Blackouts Preserving Rectangle Identifiability on Grid Points 第 8 节第 269–272 行提出 Excess-1 猜想。令两维均至少为四，有效遮黑最大数通常等于行数与列数之和，四乘四和四乘五两类尺寸各少一。论文第 6 节表 1 报告了两个例外的计算值。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L246-L272 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L190-L223"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Fin、Finset、整数坐标运算和自然数的基数、次序、最小值、最大值。对应论证依赖坐标平移、非零垂直向量的矩形刻画及交换坐标的等距双射。https://github.com/lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne/blob/15681efa1059a124663af63f5c63366921996cfd/lean/targets/proposition/Target.lean#L1-L36",
+        "domains": "n、m 遍历满足门槛的自然数。点以从零起编号的列、行坐标表示。矩形与遮黑集都是点阵上的有限点集。坐标差和点积在整数中计算，有限集基数和目标大小是自然数。",
+        "evidence": {
+          "audit_sha256": "773d945e01f9dfbf7343b3ad408d48129f2ead140e2f956470415933f23b730b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a60a620e571fa9a7cc102ee8aea6a8890ec23d979695af208e2a48e4f99fc4b"
+        },
+        "nonvacuity": "每个合格点阵都包含单位正方形和倾斜正方形。空遮黑集给出恒等呈现，有效遮黑集合因而非空。任意单点遮黑也有效，因为不同的四角点集的对称差至少含两个点。",
+        "preparer": "site-publication-15681efa1059a124663af63f5c63366921996cfd",
+        "reviewer": "site-review-BJFcWKBsbir-nwzJPqNC9uGZxk7rVt9wvHe7vcPBYWs",
+        "source_sha256": "0054ef08d8c47488cc14e949c6c7bc8c7e1ffb087a8f1ad6c3ac3e48004d7a9e",
+        "target_digest": "e5b8237922e42beb99fa684e7462e7918d759371a3e38733bf81bc120638bcfd"
+      },
+      "source": {
+        "authors": [
+          "Arjun Pemmasani"
+        ],
+        "locator": "Section 8, Conjecture “Excess-1” (conj:excess), lines 269–272.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey asked for the maximum blackout on general grids in Problem 001 of his Open Problem Collection, as cited in the note. Pemmasani proposed this formula and reported finite computations in Table 1, including maxima of 7 and 8 for the two exceptional dimensions.",
+        "revision": "15681efa1059a124663af63f5c63366921996cfd",
+        "sha256": "0054ef08d8c47488cc14e949c6c7bc8c7e1ffb087a8f1ad6c3ac3e48004d7a9e"
+      },
+      "state": "ready",
+      "target_digest": "e5b8237922e42beb99fa684e7462e7918d759371a3e38733bf81bc120638bcfd"
     }
   }
 }
