@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零基坐标 (0,0) 和 (m−1,n−1) 分别对应原文的 (1,1) 和 (m,n)。",
+      "clause": "grid-coordinates",
+      "conclusion": "映射是一一对应的平移。它保持坐标差、两点坐标和相等的关系、直角与点集大小，所以保留点阵及其矩形和遮黑条件。",
+      "definitions": "Fin m 的值域为零至 m−1，Fin n 的值域为零至 n−1。映射 (c,r) ↦ (c+1,r+1) 把它们送到原文的一基坐标，双向逆映射为两坐标各减一。",
+      "dependencies": "Fin 的值域、自然数向整数的嵌入、有限乘积与平移。",
+      "hypotheses": "维数门槛保证两因子均非空。列在前、行在后，且坐标值先嵌入整数再作运算。",
+      "nonvacuity": "在四行五列的网格中，零基点 (4,3) 对应列五、行四，网格共二十点。",
+      "quantifiers": "对每个给定的 n 和 m，每个点由一个列坐标和一个行坐标组成。",
+      "scope_and_credit": "README 第 13 行和 Target 第 3–8 行对应 Pemmasani 第 2 节的列、行约定。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L84",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "条件容许邻边等长，也容许两个邻边都倾斜。重复点违反互异性，四点共线无法给出两条非零垂直邻边。",
+      "clause": "rectangle-family",
+      "conclusion": "非零垂直向量线性无关，a、a+u、a+v、a+u+v 因而围成面积为正的矩形。反向任选一个欧氏矩形的角 a，将相邻角记作 b、c，对角记作 d，即满足所有等式和互异条件。矩形由其角点的凸包唯一确定。",
+      "definitions": "集合等式与六条互异条件给出恰好四个点。令 u=b−a、v=c−a，两条坐标等式给出 d=a+u+v，末式为 u·v=0。",
+      "dependencies": "有限集的无序相等、整数到实数的嵌入、平行四边形的对角互相平分以及欧氏点积。",
+      "hypotheses": "由 a、b、c 互异，u 和 v 均非零。平行四边形与垂直条件都在整数坐标上精确计算，嵌入欧氏平面后保持这些等式。",
+      "nonvacuity": "一基角点 (2,1)、(3,2)、(1,2)、(2,3) 给出倾斜正方形。以首点为 a，邻边向量为 (1,1) 与 (−1,1)，点积为零，四点都在最小合格点阵内。",
+      "quantifiers": "对给定的无序角点集，存在同一网格内的 a、b、c、d 作为矩形见证。每个合格角点集只需有一个这样的标号。",
+      "scope_and_credit": "README 第 13 行和 Target 第 10–18 行实现 Pemmasani 第 2 节所定义的全部非退化矩形。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L86",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "选择空集时每个矩形的所有角都可见。选择全集时每个呈现都为空，在合格尺寸上至少两种矩形会发生冲突。",
+      "clause": "fixed-blackout",
+      "conclusion": "这一绑定次序表达先选择 S、再对可能画出的矩形要求可识别。判定适用于任意候选 S，包括空集与整个网格。",
+      "definitions": "点类型上的 Finset 与该有限网格的任意点子集一一对应，S 的大小是其基数。",
+      "dependencies": "Finset 的点域及其作为函数参数的作用域。",
+      "hypotheses": "S 由同一网格的点构成。两次呈现使用同一参数 blackout。",
+      "nonvacuity": "在四乘四点阵上取空集或只遮 (1,1) 都可行。两个不同的四点集的对称差至少有两点，单个遮点无法抹去全部差异。",
+      "quantifiers": "先给定 n、m 和候选 Finset blackout，再在有效性谓词内全称量化两份角点集。最大值谓词中存在量化的同一个遮黑集必须通过全部配对检验。",
+      "scope_and_credit": "README 第 13 行和 Target 第 21–24、26–30 行实现原文导言中的先后次序及第 2 节的集合定义。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L40-L49 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L87",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同矩形必有相同呈现并满足蕴含。不同矩形在某个未遮点上的成员关系不同时，其可见集有别。",
+      "clause": "visible-corner-injectivity",
+      "conclusion": "若呈现相同必有同一角点集，就可由呈现唯一辨认矩形。反向地，若呈现可唯一辨认矩形，则相同呈现的两个角点集必相等，这正是单射条件。",
+      "definitions": "Finset 差 C \\ S 中恰是 C 内且未被 S 遮黑的点。两个有限集相等恰表示它们有相同的成员。",
+      "dependencies": "有限集差、外延相等，以及矩形由其角点的凸包唯一确定这一几何事实。",
+      "hypotheses": "两个候选集都必须满足矩形谓词。它们的两个差集相等是推出角点集相等的前提。",
+      "nonvacuity": "取 S 为空，两个差集分别就是两个角点集，条件化为角点集相等推出自身。",
+      "quantifiers": "固定 S 后，要求对任意 first 和 second 成立，包括相同的两个角点集。",
+      "scope_and_credit": "README 第 13 行和 Target 第 20–24 行实现 Pemmasani 的呈现映射。原文第 3 节的对称差引理也给出等价的可见集判定。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L93 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L95-L118",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一份为空、另一份非空时两呈现不同。两份均为空时与任何相等的呈现一样适用单射条件。",
+      "clause": "empty-presentation",
+      "conclusion": "两份全遮矩形会有相等的空呈现。有效性蕴含它们的角点集相同，故至多一份矩形可全遮。",
+      "definitions": "C \\ S = ∅ 当且仅当 C ⊆ S。此时四角全部被遮黑。",
+      "dependencies": "有限集差为空的子集判定及有限集的单射条件。",
+      "hypotheses": "Target 的差集等式前提从两份矩形与同一个 S 得到，对差集的基数没有额外前提。",
+      "nonvacuity": "把四乘四网格内两座相邻单位正方形的角点全部收入 S，两个不同角点集都呈现为空，直接见证该 S 无效。",
+      "quantifiers": "对固定 S 和任意两份矩形角点集比较所有可能的差集值，比较范围包含空集。",
+      "scope_and_credit": "README 第 13 行和 Target 第 21–24 行落实 Pemmasani 第 2 节的空呈现约定及其 Remark。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L84-L93",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "(4,4)、(4,5)、(5,4) 以及 (4,6) 都满足前件。任何含三或更小维数的自然数对都在此前件之外。",
+      "clause": "dimension-quantifiers",
+      "conclusion": "冻结量词覆盖原文全部尺寸，交换维数后仍在量化范围内。猜想中的两个例外改变目标大小，仍在范围内。",
+      "definitions": "自然数的 4 ≤ min n m 等价于 4 ≤ n 且 4 ≤ m。每一对满足原文整数范围的尺寸都唯一对应一对满足前件的自然数，反向可将自然数嵌入整数。",
+      "dependencies": "自然数及整数的标准嵌入和 min 在全序中的下界律。",
+      "hypotheses": "最小尺寸下界是外层蕴含的唯一前件。矩形及遮黑的条件在之后的谓词中定义。",
+      "nonvacuity": "最低合格尺寸 (4,4) 满足 min = 4，且允许一份恒等呈现的空遮黑。",
+      "quantifiers": "全称量化有序的一对 n、m，二者可以相等或不相等，且没有上界。固定尺寸后才进入最大值谓词。",
+      "scope_and_credit": "README 第 5 行和 Target 第 34 行对应 Excess-1 的维数门槛。原文在相邻条目另列 Three-Row 猜想。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L260-L272",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "上界采用非严格不等式并允许多个达到同一大小的遮黑集。每个遮黑集大小介于零和 nm 之间。",
+      "clause": "achieved-maximum",
+      "conclusion": "若两个合取项成立，则 size 属于可达大小集合，且其余可达数都至多为 size，所以 size 是最大值。反之，有限大小集合的最大值本身可达且支配所有可达数，因而满足两个合取项。",
+      "definitions": "IsMaximum n m size 是可达性和普遍上界的合取。blackout.card 计算被遮点数。",
+      "dependencies": "有限点集基数、有限集合的最大值以及有效性的单射定义。",
+      "hypotheses": "存在式的见证和被比较的任意遮黑都按同一个 ValidBlackout 谓词判定。",
+      "nonvacuity": "空遮黑集提供可达大小零。网格有限，所有可达大小构成非空有限自然数集，故最大值存在。",
+      "quantifiers": "对每个合格的维数先断言存在一份达到指定大小的有效遮黑，随后对同一网格上的任意遮黑给出有效时的上界。",
+      "scope_and_credit": "README 第 5 行、Target 第 26–30、35 行对应原文的一般极值问题及其在 Excess-1 中的等式。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L29-L49 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L120-L123 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L269-L272",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "(4,6)、(6,4)、(5,5) 均进入该分支，指定值都是十。维数门槛以下由外层前件处理。",
+      "clause": "ordinary-branch",
+      "conclusion": "普通分支要求存在恰有 n+m 个被遮点的有效集合，且每个有效集合最多遮 n+m 个点。这两个要求合起来正是原文对其余网格的最大值等式。",
+      "definitions": "else 分支返回自然数 n+m。IsMaximum 将这个大小同时用于见证的基数等式和所有有效遮黑的基数上界。",
+      "dependencies": "自然数加法及 min、max 的分类。数学对应以 IsMaximum 的两个合取项为依据。",
+      "hypotheses": "在两维均至少为四的范围内，例外条件为假等价于两维均至少为五，或较小维为四且较大维至少为六。",
+      "nonvacuity": "原文表 1 分别报告四乘六和五乘五的最大值为十，两例与通式相符。",
+      "quantifiers": "对每个满足维数门槛且例外条件为假的有序维数对，取同一个通式作为 size。",
+      "scope_and_credit": "README 第 5 行及 Target 第 35–36 行对应 Pemmasani 的一般公式。表 1 及紧随猜想的文字记录了部分尺寸的计算依据。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L211-L217 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L269-L277",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四乘四转置后仍为四乘四。四乘五和五乘四互换。最大维为六时例外条件为假。在例外尺寸上 n+m 至少为八，故自然数减一是通常的减法。",
+      "clause": "exceptional-branch",
+      "conclusion": "转置保持可见集是否相等，并在逆转置下保持角点集相等，因此有效遮黑在两个网格间双向对应且保持基数。两种尺寸顺序具有相同极值，条件分支恰实现原文两个例外。",
+      "definitions": "min n m = 4 且 max n m 是 4 或 5，恰表示 (4,4)、(4,5)、(5,4)。这些情形 n+m 分别为 8、9、9，减一给 7、8、8。",
+      "dependencies": "min、max 的全序性质、自然数加减法、坐标置换及双射对有限集基数和差集的保持。",
+      "hypotheses": "坐标交换是从原网格到转置网格的等距双射，保持矩形角点关系，且对点集 A、S 满足转置(A \\ S) 等于转置(A) \\ 转置(S)。",
+      "nonvacuity": "表 1 第 205–206 行分别把四乘四的七和四乘五的八列为三种方法一致的计算值。转置给五乘四同一数值。",
+      "quantifiers": "外层量词遍历所有有序尺寸对。例外由无序的两维大小决定，因而同时覆盖两种顺序。",
+      "scope_and_credit": "README 第 5 行与 Target 第 32–36 行对应 Pemmasani 第 8 节的两个例外，数值也能在第 6 节表 1 直接定位。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L205-L206 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L269-L272",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a60a620e571fa9a7cc102ee8aea6a8890ec23d979695af208e2a48e4f99fc4b",
+  "repository": "lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne",
+  "reviewer_operation": "site-review-BJFcWKBsbir-nwzJPqNC9uGZxk7rVt9wvHe7vcPBYWs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne 的冻结修订为 1。review-envelope.json 的 HTTP 200 正文与 review-context.json 相等，状态为 awaiting_review。管理登记也返回 HTTP 200，登记题号、已发布修订和发布目录的固定提交与审查坐标相符。冻结 README 第 1、5、9、13 行分别与登记标题、陈述、出处、定义及其英文版逐字相符。登记和修订实施请求的 leanStatement 解码后与冻结 Target 及两版实施件的 Target 逐字节相等，含末尾换行。Target 重算的 SHA-256 为 e5b8237922e42beb99fa684e7462e7918d759371a3e38733bf81bc120638bcfd。https://github.com/lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne/blob/15681efa1059a124663af63f5c63366921996cfd/README.md#L1-L15 https://github.com/lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne/blob/15681efa1059a124663af63f5c63366921996cfd/lean/targets/proposition/Target.lean#L1-L36\n\n固定原文副本 blackout.tex 重算的 SHA-256 为 a5768b49f620c70e681cacf1ddf12a6771583e1247656ea62f5c08a921892074，与实施摘要相符。原文第 17–24 行给出标题、Arjun Pemmasani 署名及计算说明，第 30–47 行将一般问题归于 Kagey，第 290–291 行引出其 Problem 001。第 2 节第 80–93 行明确坐标范围、全部非退化矩形、单射和空呈现。第 246 行开启第 8 节，带 conj:excess 标签的第 269–272 行给出尺寸门槛、一般公式和两个例外。第 183 行开启第 6 节，表 1 位于第 190–223 行，其第 205–206 行分别列出七和八，并标有三种方法一致。第 260–262 行的 Three-Row 属于另一条猜想。第 273–283 行把若干检验和后续待检尺寸记在猜想之后。原文的定义、完整尺寸范围、极值等式和两个例外在冻结题面及命题中均有对应。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L17-L49 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L93 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L183-L223 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L246-L283 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L289-L291\n\n修订实施请求与登记在题面、双语来源、三条原文引用、作者与先前归功字段上相符。和上一轮拒绝所对应的归档请求相比，十处字段修订集中在出处定位与双语 value。猜想定位统一为第 8 节，表 1 定位统一为第 6 节，双语 value 已改为纯文字。修订实施请求的 SHA-256 为 994b4cc1cbca9bf61057eb3cf57b22dc942e5dae00cf45b1b1badd24afc84717。归档请求与上一轮候选逐字节相等，SHA-256 为 af00ee90c71bff20ff97f84b0cb66809859a0a33e91feccde3d02cb531d42d69。登记额外载有学科键和双语学科标签。归功由原文导言、文末文献和猜想标签支持。Peter Kagey 提出一般最大遮黑问题，Arjun Pemmasani 提出本条猜想并报告有限计算。论文称交叉核对中使用作者的 ILP、独立编写的核对程序，以及小尺寸下按定义的穷举。此处记录论文报告的计算证据。本次审查结论针对 open-question 的来源与 Lean 命题对应，实施件提供 wishpool_target_prop 的定义。https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L17-L23 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L40-L49 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L183-L188 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L205-L206 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L269-L283 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L289-L291 https://github.com/lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne/blob/15681efa1059a124663af63f5c63366921996cfd/lean/targets/proposition/Target.lean#L26-L36\n\n实际接收格式按用户给定的 remark3Item2/request.json 及其 response.json、after.json 和 disclosure.json 核对。提交返回 HTTP 200，响应和披露的请求标识一致，后续审查状态为 submitted，披露 outcome 为 accepted。取出样本传输层的 agentDisclosure 后，按键排序紧凑序列化所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 相符。该请求业务正文与固定 OpenAPI 的 ProblemReviewInput 具有相同嵌套字段、类型和枚举。本证据采用它的五项业务字段、双语纯文字 reading、连续逐字锚点、supported 和 matches 枚举以及逐条审计字段。审查方式为本地静态文本、数学对应和格式核对。",
+  "source_digest": "0054ef08d8c47488cc14e949c6c7bc8c7e1ffb087a8f1ad6c3ac3e48004d7a9e",
+  "target_id": "proposition"
+}
