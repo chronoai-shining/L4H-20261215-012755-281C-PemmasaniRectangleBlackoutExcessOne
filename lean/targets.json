@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012755-281C-PemmasaniRectangleBlackoutExcessOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e5b8237922e42beb99fa684e7462e7918d759371a3e38733bf81bc120638bcfd",
+      "source": {
+        "revision": "15681efa1059a124663af63f5c63366921996cfd",
+        "path": "README.md",
+        "sha256": "0054ef08d8c47488cc14e949c6c7bc8c7e1ffb087a8f1ad6c3ac3e48004d7a9e",
+        "authors": [
+          "Arjun Pemmasani"
+        ],
+        "locator": "Section 8, Conjecture “Excess-1” (conj:excess), lines 269–272.",
+        "prior_credit": "Peter Kagey asked for the maximum blackout on general grids in Problem 001 of his Open Problem Collection, as cited in the note. Pemmasani proposed this formula and reported finite computations in Table 1, including maxima of 7 and 8 for the two exceptional dimensions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{blackout}(n,m)$ be the largest size of a valid blackout on an $n\\times m$ grid of points. Prove or disprove that for every pair of integers $n,m$ with $\\min(n,m)\\ge 4$, $\\mathrm{blackout}(n,m)=n+m$, except on the $4\\times4$ and $4\\times5$ grids up to interchange of the dimensions, where $\\mathrm{blackout}(n,m)=n+m-1$ (respectively $7$ and $8$).",
+          "title": "Pemmasani’s Excess-1 conjecture for rectangle blackouts",
+          "value": "Resolving this conjecture would determine the maximum size of a valid blackout for every grid with at least four rows and four columns. It would also identify exactly which grid sizes have a maximum equal to the sum of their row and column counts."
+        },
+        "zh": {
+          "statement": "记 $\\mathrm{blackout}(n,m)$ 为 $n\\times m$ 点阵中有效遮黑集的最大大小。证明或否证下列猜想。对每对满足 $\\min(n,m)\\ge 4$ 的整数 $n,m$，都有 $\\mathrm{blackout}(n,m)=n+m$，但 $4\\times4$ 与 $4\\times5$ 两种尺寸（允许交换行数和列数）满足 $\\mathrm{blackout}(n,m)=n+m-1$，最大大小分别为 $7$ 和 $8$。",
+          "title": "Pemmasani 的矩形遮黑 Excess-1 猜想",
+          "value": "解决该猜想将确定行数和列数均至少为四的每种点阵中，有效遮黑集最多能遮去多少点，并刻画最大遮黑数等于行数与列数之和的所有尺寸。"
+        }
+      }
+    }
+  }
 }
